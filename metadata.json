@@ -1,0 +1,6 @@
+{
+  "name": "Kety-Andjo",
+  "description": "Visinski građevinski radovi alpinističkom tehnikom i unutrašnji gipsarsko-molerski radovi za stambene zajednice i veće projekte u Novom Sadu, Inđiji i okolini.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
