@@ -4,6 +4,9 @@ import { CornerMenuDrawer } from './components/CornerMenuDrawer';
 import { ContactForm } from './components/ContactForm';
 import { FaqSeoSection } from './components/FaqSeoSection';
 import { ResilientImage } from './components/ResilientImage';
+import heroRopeAccessImg from './assets/images/hero_rope_access_1796341434091.jpg';
+import buildingFacadeImg from './assets/images/building_community_facade_1796341435058.jpg';
+import interiorGypsumImg from './assets/images/service_interior_gypsum_1796341435088.jpg';
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -153,7 +156,7 @@ export default function App() {
               {/* Right Column: Hero Photo */}
               <div className="lg:col-span-6 relative rounded-xl overflow-hidden border border-slate-200 min-h-[260px] sm:min-h-[340px] lg:min-h-0">
                 <ResilientImage
-                  src="/src/assets/images/hero_rope_access_1796341434091.jpg"
+                  src={heroRopeAccessImg}
                   alt="Alpinisti firme Kety-Andjo sa modernom sigurnosnom opremom na visinskim radovima"
                   fallbackTitle="Visinski građevinski radovi"
                   className="w-full h-full lg:h-full object-cover"
@@ -233,7 +236,7 @@ export default function App() {
               <div className="lg:col-span-5 rounded-xl overflow-hidden border border-slate-200 bg-white flex flex-col">
                 <div className="flex-1 min-h-[260px]">
                   <ResilientImage
-                    src="/src/assets/images/building_community_facade_1796341435058.jpg"
+                    src={buildingFacadeImg}
                     alt="Višespratna stambena zgrada sa obnovljenom fasadom i krovom u Novom Sadu"
                     fallbackTitle="Održavanje stambenih zgrada"
                     className="w-full h-full object-cover"
@@ -259,7 +262,7 @@ export default function App() {
               <div className="lg:col-span-5 order-2 lg:order-1 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col">
                 <div className="flex-1 min-h-[260px]">
                   <ResilientImage
-                    src="/src/assets/images/service_interior_gypsum_1796341435088.jpg"
+                    src={interiorGypsumImg}
                     alt="Unutrašnji gipsarsko-molerski radovi: spušteni gipsani plafon i glatko okrečeni zidovi"
                     fallbackTitle="Unutrašnji gipsarsko-molerski radovi"
                     className="w-full h-full object-cover"
