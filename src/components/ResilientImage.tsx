@@ -6,6 +6,7 @@ interface ResilientImageProps {
   alt: string;
   fallbackTitle: string;
   className?: string;
+  loading?: 'lazy' | 'eager';
 }
 
 export function ResilientImage({
@@ -13,6 +14,7 @@ export function ResilientImage({
   alt,
   fallbackTitle,
   className = '',
+  loading = 'lazy',
 }: ResilientImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -27,7 +29,7 @@ export function ResilientImage({
         <span className="font-display text-lg font-semibold text-white">
           {fallbackTitle}
         </span>
-        <span className="text-sm text-slate-400 mt-1">Kety-Andjo · Novi Sad i Inđija</span>
+        <span className="text-sm text-slate-400 mt-1">Kety-Anđo · Novi Sad i Inđija</span>
       </div>
     );
   }
@@ -36,6 +38,8 @@ export function ResilientImage({
     <img
       src={src}
       alt={alt}
+      loading={loading}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}

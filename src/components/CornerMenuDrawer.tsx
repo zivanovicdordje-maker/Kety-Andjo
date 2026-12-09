@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Phone, X, ChevronRight, MapPin } from 'lucide-react';
 
 interface CornerMenuDrawerProps {
@@ -7,14 +8,18 @@ interface CornerMenuDrawerProps {
 }
 
 const MENU_LINKS = [
-  { label: 'Visinski radovi', href: '#visinski-radovi' },
-  { label: 'Gips i moleraj', href: '#gipsarsko-molerski' },
-  { label: 'Stambene zajednice', href: '#stambene-zajednice' },
-  { label: 'Pitanja (curenje i gips)', href: '#cesta-pitanja' },
-  { label: 'Kontakt', href: '#kontakt' },
+  { label: 'Početna', to: '/' },
+  { label: 'Visinski radovi', to: '/visinski-radovi' },
+  { label: 'Sanacija curenja', to: '/sanacija-curenja' },
+  { label: 'Gipsarski radovi', to: '/gipsarski-radovi' },
+  { label: 'Moleraj', to: '/moleraj' },
+  { label: 'Saveti i Rešenja', to: '/saveti' },
+  { label: 'Kontakt', to: '/kontakt' },
 ];
 
 export function CornerMenuDrawer({ isOpen, onClose }: CornerMenuDrawerProps) {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     if (!isOpen) return;
 
@@ -54,7 +59,7 @@ export function CornerMenuDrawer({ isOpen, onClose }: CornerMenuDrawerProps) {
         <div className="p-6">
           <div className="flex items-center justify-between pb-5 border-b border-slate-200">
             <span className="font-display text-2xl font-extrabold tracking-tight text-slate-900">
-              Kety-Andjo
+              Kety-Anđo
             </span>
             <button
               type="button"
@@ -68,24 +73,31 @@ export function CornerMenuDrawer({ isOpen, onClose }: CornerMenuDrawerProps) {
 
           <div className="mt-6">
             <p className="text-sm font-semibold text-slate-500 mb-3">
-              Usluge
+              Stranice i usluge
             </p>
             <nav aria-label="Usluge u meniju" className="divide-y divide-slate-200">
-              {MENU_LINKS.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={onClose}
-                  className="flex items-center justify-between py-4 min-h-[56px] text-lg font-bold text-slate-900 hover:text-amber-700 transition-colors duration-150"
-                >
-                  <span>{item.label}</span>
-                  <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
-                </a>
-              ))}
+              {MENU_LINKS.map((item) => {
+                const isActive = pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={onClose}
+                    className={`flex items-center justify-between py-3.5 min-h-[52px] text-lg font-bold transition-colors duration-150 ${
+                      isActive
+                        ? 'text-amber-700'
+                        : 'text-slate-900 hover:text-amber-700'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
+                  </Link>
+                );
+              })}
             </nav>
           </div>
 
-          <div className="mt-8 pt-6 border-t border-slate-200">
+          <div className="mt-7 pt-6 border-t border-slate-200">
             <p className="text-sm font-semibold text-slate-500 mb-3">
               Pozovite odmah (klik na broj)
             </p>
@@ -96,7 +108,7 @@ export function CornerMenuDrawer({ isOpen, onClose }: CornerMenuDrawerProps) {
               >
                 <div>
                   <div className="text-sm font-medium text-amber-100">
-                    Visinski radovi
+                    Visinski radovi i curenje
                   </div>
                   <div className="font-display text-2xl font-extrabold tabular-nums mt-0.5">
                     065 355 8890
@@ -123,11 +135,17 @@ export function CornerMenuDrawer({ isOpen, onClose }: CornerMenuDrawerProps) {
           </div>
         </div>
 
-        <div className="p-6 bg-slate-50 border-t border-slate-200">
+        <div className="p-6 bg-slate-50 border-t border-slate-200 space-y-1.5">
           <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800">
             <MapPin className="w-4 h-4 text-amber-600 shrink-0" aria-hidden="true" />
             <span>Novi Sad, Inđija i okolina</span>
           </div>
+          <a
+            href="mailto:djordjezivanovic733@gmail.com"
+            className="block text-xs font-medium text-slate-600 hover:text-slate-900 truncate"
+          >
+            djordjezivanovic733@gmail.com
+          </a>
         </div>
       </aside>
     </div>
