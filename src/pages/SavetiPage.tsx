@@ -6,6 +6,38 @@ import { SERVICE_AREAS } from '../components/Layout';
 
 const GUIDES = [
   {
+    to: '/sanacija-curenja-krov-fasada',
+    category: 'Vodič · Sanacija curenja',
+    title: 'Sanacija curenja krova, terase i fasade – Novi Sad i Inđija',
+    excerpt:
+      'Kako pronalazimo izvor vlage na krovu, terasi ili fasadi, rešavamo curenje oluka i zaptivamo spojeve oko prozora i dilatacija.',
+    accent: 'amber' as const,
+  },
+  {
+    to: '/visinski-radovi-stambene-zajednice',
+    category: 'Vodič · Visinski radovi',
+    title: 'Visinski alpinistički radovi i održavanje zgrada – Novi Sad i Inđija',
+    excerpt:
+      'Alpinističke intervencije tamo gde korpa i dizalica nemaju prilaz, sanacija oštećene fasade i saradnja sa upravnicima zgrada.',
+    accent: 'amber' as const,
+  },
+  {
+    to: '/gipsarski-radovi-spusteni-plafoni',
+    category: 'Vodič · Gipsarski radovi',
+    title: 'Gipsarski radovi, pregradni zidovi i spušteni plafoni – Novi Sad i Inđija',
+    excerpt:
+      'Popravka rupa i pukotina na gipsu, sanacija plafona posle vlage, zvučna izolacija pregrada i spušteni plafoni sa LED rasvetom.',
+    accent: 'slate' as const,
+  },
+  {
+    to: '/gletovanje-krecenje-stanova',
+    category: 'Vodič · Gletovanje i moleraj',
+    title: 'Mašinsko gletovanje i krečenje stanova i lokala – Novi Sad i Inđija',
+    excerpt:
+      'Zašto je kvalitetno gletovanje presudno pre farbanja, kako teče uredno krečenje i u kojim mestima izlazimo na teren.',
+    accent: 'slate' as const,
+  },
+  {
     to: '/sanacija-krova-na-zgradi',
     category: 'Visinski radovi · Stambene zajednice',
     title: 'Sanacija krova na zgradi – cena, ravni krovovi i procedura za stambene zajednice',

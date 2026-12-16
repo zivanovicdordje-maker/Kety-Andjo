@@ -14,6 +14,10 @@ import { PopravkaOlukaPage } from './pages/PopravkaOlukaPage';
 import { SanacijaPukotinaPage } from './pages/SanacijaPukotinaPage';
 import { PopunjavanjeRupaPage } from './pages/PopunjavanjeRupaPage';
 import { UklanjanjeBudjiPage } from './pages/UklanjanjeBudjiPage';
+import { SanacijaCurenjaKrovFasadaPage } from './pages/SanacijaCurenjaKrovFasadaPage';
+import { VisinskiStambeneZajednicePage } from './pages/VisinskiStambeneZajednicePage';
+import { GipsarskiSpusteniPlafoniPage } from './pages/GipsarskiSpusteniPlafoniPage';
+import { GletovanjeKrecenjeStanovaPage } from './pages/GletovanjeKrecenjeStanovaPage';
 
 export default function App() {
   return (
@@ -27,6 +31,10 @@ export default function App() {
           <Route path="/gipsarski-radovi" element={<GipsarskiRadoviPage />} />
           <Route path="/moleraj" element={<MolerajPage />} />
           <Route path="/saveti" element={<SavetiPage />} />
+          <Route path="/sanacija-curenja-krov-fasada" element={<SanacijaCurenjaKrovFasadaPage />} />
+          <Route path="/visinski-radovi-stambene-zajednice" element={<VisinskiStambeneZajednicePage />} />
+          <Route path="/gipsarski-radovi-spusteni-plafoni" element={<GipsarskiSpusteniPlafoniPage />} />
+          <Route path="/gletovanje-krecenje-stanova" element={<GletovanjeKrecenjeStanovaPage />} />
           <Route path="/sanacija-krova-na-zgradi" element={<SanacijaKrovaZgradaPage />} />
           <Route path="/prokisnjavanje-krova-i-plafona" element={<ProkisnjavanjeKrovaPlafonaPage />} />
           <Route path="/popravka-oluka-na-visini" element={<PopravkaOlukaPage />} />

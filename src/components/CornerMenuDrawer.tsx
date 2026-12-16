@@ -17,6 +17,13 @@ const MENU_LINKS = [
   { label: 'Kontakt', to: '/kontakt' },
 ];
 
+const GUIDE_LINKS = [
+  { label: 'Sanacija curenja krova i fasade', to: '/sanacija-curenja-krov-fasada' },
+  { label: 'Visinski radovi za zgrade', to: '/visinski-radovi-stambene-zajednice' },
+  { label: 'Gipsarski radovi i plafoni', to: '/gipsarski-radovi-spusteni-plafoni' },
+  { label: 'Gletovanje i krečenje stanova', to: '/gletovanje-krecenje-stanova' },
+];
+
 export function CornerMenuDrawer({ isOpen, onClose }: CornerMenuDrawerProps) {
   const { pathname } = useLocation();
 
@@ -91,6 +98,32 @@ export function CornerMenuDrawer({ isOpen, onClose }: CornerMenuDrawerProps) {
                   >
                     <span>{item.label}</span>
                     <ChevronRight className="w-5 h-5 text-slate-400 shrink-0" aria-hidden="true" />
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+
+          <div className="mt-6 pt-5 border-t border-slate-200">
+            <p className="text-sm font-semibold text-slate-500 mb-2">
+              Vodiči / Usluge
+            </p>
+            <nav aria-label="Detaljni vodiči u meniju" className="divide-y divide-slate-100">
+              {GUIDE_LINKS.map((item) => {
+                const isActive = pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={onClose}
+                    className={`flex items-center justify-between py-3 min-h-[44px] text-sm font-bold transition-colors duration-150 ${
+                      isActive
+                        ? 'text-amber-700'
+                        : 'text-slate-800 hover:text-amber-700'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" aria-hidden="true" />
                   </Link>
                 );
               })}

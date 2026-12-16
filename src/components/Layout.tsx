@@ -1,6 +1,6 @@
-import { ReactNode, useState } from 'react';
+import { ReactNode, useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, ArrowUpRight, Mail, MapPin } from 'lucide-react';
+import { Menu, ArrowUpRight, Mail, MapPin, ChevronDown } from 'lucide-react';
 import { CornerMenuDrawer } from './CornerMenuDrawer';
 import { FloatingContactWidget } from './FloatingContactWidget';
 
@@ -15,6 +15,25 @@ const NAV_LINKS = [
   { label: 'Moleraj', to: '/moleraj' },
   { label: 'Saveti i Rešenja', to: '/saveti' },
   { label: 'Kontakt', to: '/kontakt' },
+];
+
+export const GUIDE_SERVICE_LINKS = [
+  {
+    label: 'Sanacija curenja krova, terase i fasade',
+    to: '/sanacija-curenja-krov-fasada',
+  },
+  {
+    label: 'Visinski alpinistički radovi i zgrade',
+    to: '/visinski-radovi-stambene-zajednice',
+  },
+  {
+    label: 'Gipsarski radovi i spušteni plafoni',
+    to: '/gipsarski-radovi-spusteni-plafoni',
+  },
+  {
+    label: 'Mašinsko gletovanje i krečenje stanova',
+    to: '/gletovanje-krecenje-stanova',
+  },
 ];
 
 const FOOTER_LINKS = [
@@ -45,13 +64,44 @@ export const SERVICE_AREAS = [
 
 export function Layout({ children }: LayoutProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [guidesOpen, setGuidesOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    setGuidesOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!guidesOpen) return;
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setGuidesOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setGuidesOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [guidesOpen]);
+
+  const isGuideRouteActive = GUIDE_SERVICE_LINKS.some((item) => item.to === pathname);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
       {/* Top Bar: 3-zone contract with 3-line corner menu */}
       <header className="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur-sm border-b border-slate-200">
-        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           <Link
             to="/"
             className="font-display text-2xl font-extrabold tracking-tight text-slate-900 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600"
@@ -61,9 +111,76 @@ export function Layout({ children }: LayoutProps) {
 
           <nav
             aria-label="Glavna navigacija"
-            className="hidden lg:flex items-center gap-5 text-sm font-medium text-slate-700"
+            className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-slate-700"
           >
-            {NAV_LINKS.map((item) => {
+            {NAV_LINKS.slice(0, 4).map((item) => {
+              const isActive = pathname === item.to;
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  className={`underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 ${
+                    isActive
+                      ? 'text-amber-700 font-bold underline'
+                      : 'hover:text-slate-900'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+
+            {/* Dropdown: Vodiči / Usluge */}
+            <div ref={dropdownRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setGuidesOpen((prev) => !prev)}
+                aria-expanded={guidesOpen}
+                aria-haspopup="menu"
+                className={`inline-flex items-center gap-1 py-1.5 underline-offset-4 hover:underline transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer ${
+                  isGuideRouteActive || guidesOpen
+                    ? 'text-amber-700 font-bold underline'
+                    : 'hover:text-slate-900'
+                }`}
+              >
+                <span>Vodiči / Usluge</span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-150 ${
+                    guidesOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {guidesOpen && (
+                <div
+                  role="menu"
+                  aria-label="Vodiči i usluge"
+                  className="absolute left-0 mt-2 w-80 bg-white border border-slate-200 rounded-xl shadow-lg py-2 z-50"
+                >
+                  {GUIDE_SERVICE_LINKS.map((guide) => {
+                    const active = pathname === guide.to;
+                    return (
+                      <Link
+                        key={guide.to}
+                        to={guide.to}
+                        role="menuitem"
+                        onClick={() => setGuidesOpen(false)}
+                        className={`block px-4 py-2.5 text-sm font-semibold transition-colors ${
+                          active
+                            ? 'bg-amber-50 text-amber-800 font-bold'
+                            : 'text-slate-800 hover:bg-slate-50 hover:text-amber-700'
+                        }`}
+                      >
+                        {guide.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {NAV_LINKS.slice(4).map((item) => {
               const isActive =
                 pathname === item.to ||
                 (item.to === '/saveti' &&
@@ -112,7 +229,7 @@ export function Layout({ children }: LayoutProps) {
 
       <FloatingContactWidget />
 
-      {/* Quiet Footer with all routes, service areas, and contact info */}
+      {/* Quiet Footer with all routes, Vodiči / Usluge, service areas, and contact info */}
       <footer className="bg-white border-t border-slate-200 py-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
@@ -139,6 +256,26 @@ export function Layout({ children }: LayoutProps) {
                   className="hover:text-amber-700 transition-colors whitespace-nowrap"
                 >
                   {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="pt-5 border-t border-slate-100">
+            <div className="text-xs font-bold text-slate-500 tracking-wide mb-2.5">
+              Vodiči / Usluge
+            </div>
+            <nav
+              aria-label="Vodiči i detaljne usluge u futeru"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-2 text-sm font-semibold text-slate-700"
+            >
+              {GUIDE_SERVICE_LINKS.map((guide) => (
+                <Link
+                  key={guide.to}
+                  to={guide.to}
+                  className="hover:text-amber-700 transition-colors"
+                >
+                  {guide.label}
                 </Link>
               ))}
             </nav>
