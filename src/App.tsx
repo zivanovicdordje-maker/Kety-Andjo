@@ -18,6 +18,11 @@ import { SanacijaCurenjaKrovFasadaPage } from './pages/SanacijaCurenjaKrovFasada
 import { VisinskiStambeneZajednicePage } from './pages/VisinskiStambeneZajednicePage';
 import { GipsarskiSpusteniPlafoniPage } from './pages/GipsarskiSpusteniPlafoniPage';
 import { GletovanjeKrecenjeStanovaPage } from './pages/GletovanjeKrecenjeStanovaPage';
+import { GuideTopicPage } from './pages/GuideTopicPage';
+import { LOCAL_SERVICE_PAGES } from './data/localServicePages';
+import { PROBLEM_GUIDE_PAGES } from './data/problemGuidePages';
+
+const ALL_TOPIC_GUIDE_PAGES = [...LOCAL_SERVICE_PAGES, ...PROBLEM_GUIDE_PAGES];
 
 export default function App() {
   return (
@@ -41,6 +46,13 @@ export default function App() {
           <Route path="/sanacija-pukotina-u-zidu" element={<SanacijaPukotinaPage />} />
           <Route path="/popunjavanje-rupa-u-zidu" element={<PopunjavanjeRupaPage />} />
           <Route path="/uklanjanje-budji-sa-zidova" element={<UklanjanjeBudjiPage />} />
+          {ALL_TOPIC_GUIDE_PAGES.map((page) => (
+            <Route
+              key={page.path}
+              path={page.path}
+              element={<GuideTopicPage page={page} />}
+            />
+          ))}
           <Route path="/kontakt" element={<KontaktPage />} />
           <Route path="*" element={<HomePage />} />
         </Routes>

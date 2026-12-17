@@ -3,6 +3,8 @@ import { ArrowRight, Phone, MapPin } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { ServiceFaqSection, ServiceFaqItem } from '../components/ServiceFaqSection';
 import { SERVICE_AREAS } from '../components/Layout';
+import { LOCAL_SERVICE_PAGES } from '../data/localServicePages';
+import { PROBLEM_GUIDE_PAGES } from '../data/problemGuidePages';
 
 const GUIDES = [
   {
@@ -180,6 +182,104 @@ export function SavetiPage() {
                   </Link>
                 </article>
               ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Lokalne usluge – Novi Sad, Inđija i okolina
+            </h2>
+            <p className="text-base sm:text-lg text-slate-700 mt-2">
+              Detaljne stranice o radovima po gradovima i naseljima u kojima svakodnevno izlazimo na teren.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {LOCAL_SERVICE_PAGES.map((page) => {
+                const isAmber = page.department === 'visinski';
+                return (
+                  <article
+                    key={page.path}
+                    className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between gap-6"
+                  >
+                    <div>
+                      <div
+                        className={`text-xs font-bold tracking-wide ${
+                          isAmber ? 'text-amber-700' : 'text-slate-600'
+                        }`}
+                      >
+                        {page.eyebrow}
+                      </div>
+                      <h3 className="font-display text-xl font-extrabold text-slate-900 mt-2 leading-snug">
+                        {page.h1}
+                      </h3>
+                      <p className="text-base text-slate-700 mt-3 leading-relaxed">
+                        {page.cardSummary}
+                      </p>
+                    </div>
+
+                    <Link
+                      to={page.path}
+                      className={`min-h-[48px] px-4 py-2.5 rounded-lg font-bold text-sm inline-flex items-center justify-between transition-colors ${
+                        isAmber
+                          ? 'bg-amber-600 text-white hover:bg-amber-700'
+                          : 'bg-slate-900 text-white hover:bg-slate-800'
+                      }`}
+                    >
+                      <span>Otvori stranicu</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Najčešći problemi sa zidovima, vlagom i curenjem
+            </h2>
+            <p className="text-base sm:text-lg text-slate-700 mt-2">
+              Praktična uputstva kako prepoznati uzrok kvara i kojim redosledom rešavamo probleme u stanovima i kućama.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {PROBLEM_GUIDE_PAGES.map((page) => {
+                const isAmber = page.department === 'visinski';
+                return (
+                  <article
+                    key={page.path}
+                    className="bg-white border border-slate-200 rounded-xl p-6 flex flex-col justify-between gap-6"
+                  >
+                    <div>
+                      <div
+                        className={`text-xs font-bold tracking-wide ${
+                          isAmber ? 'text-amber-700' : 'text-slate-600'
+                        }`}
+                      >
+                        {page.eyebrow}
+                      </div>
+                      <h3 className="font-display text-xl font-extrabold text-slate-900 mt-2 leading-snug">
+                        {page.h1}
+                      </h3>
+                      <p className="text-base text-slate-700 mt-3 leading-relaxed">
+                        {page.cardSummary}
+                      </p>
+                    </div>
+
+                    <Link
+                      to={page.path}
+                      className={`min-h-[48px] px-4 py-2.5 rounded-lg font-bold text-sm inline-flex items-center justify-between transition-colors ${
+                        isAmber
+                          ? 'bg-amber-600 text-white hover:bg-amber-700'
+                          : 'bg-slate-900 text-white hover:bg-slate-800'
+                      }`}
+                    >
+                      <span>Pročitaj rešenje</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </article>
+                );
+              })}
             </div>
           </div>
 
